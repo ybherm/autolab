@@ -1,0 +1,1 @@
+<?php echo password_hash('Ljm@2128', PASSWORD_DEFAULT);
