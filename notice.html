@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -61,4 +62,69 @@ function esc(s){ return String(s ?? '').replace(/[&<>"']/g,
   c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 </script>
 </body>
+=======
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공지사항 — Autolab (오토랩)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif; color:#222; line-height:1.7; }
+  header { background:#102a43; color:#fff; padding:24px 20px; }
+  .wrap { max-width:800px; margin:0 auto; padding:0 16px; }
+  header a { color:#9fb3c8; text-decoration:none; font-size:.9em; }
+  main { padding:36px 0 60px; }
+  .notice { border:1px solid #d9e2ec; border-radius:10px; margin-bottom:18px; overflow:hidden; }
+  .notice .head { background:#f0f4f8; padding:12px 18px; display:flex;
+                  justify-content:space-between; flex-wrap:wrap; gap:6px; }
+  .notice .head b { color:#102a43; }
+  .notice .date { color:#627d98; font-size:.88em; }
+  .notice .body { padding:16px 18px; font-size:.95em; }
+  .notice .body table { border-collapse:collapse; margin:8px 0; }
+  .notice .body td { border:1px solid #d9e2ec; padding:6px 12px; }
+  .tag { display:inline-block; background:#2b6cb0; color:#fff; font-size:.75em;
+         border-radius:4px; padding:1px 8px; margin-right:8px; vertical-align:2px; }
+  .empty { color:#627d98; text-align:center; padding:40px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 style="font-size:1.3em;">공지사항</h1>
+    <a href="index.html">← Autolab 홈으로</a>
+  </div>
+</header>
+<main>
+  <div class="wrap" id="list"><p class="empty">공지를 불러오는 중…</p></div>
+</main>
+
+<script>
+fetch('notices.json?v=' + Date.now())   /* 캐시 방지 */
+  .then(r => r.json())
+  .then(items => {
+    items.sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id);
+    const list = document.getElementById('list');
+    if (!items.length){
+      list.innerHTML = '<p class="empty">등록된 공지가 없습니다.</p>'; return;
+    }
+    list.innerHTML = items.map(n => `
+      <article class="notice">
+        <div class="head">
+          <span><span class="tag">${esc(n.tag)}</span><b>${esc(n.title)}</b></span>
+          <span class="date">${esc(n.date)} 게시</span>
+        </div>
+        <div class="body">${n.body}</div>
+      </article>`).join('');
+  })
+  .catch(() => {
+    document.getElementById('list').innerHTML =
+      '<p class="empty">공지를 불러오지 못했습니다.</p>';
+  });
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+</script>
+</body>
+>>>>>>> 94fd1dfd3d029be3ac7b4d585e311e277276d5e6
 </html>
